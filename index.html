@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="et">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Toodete haldus</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Lao ja müügi haldus</p>
+          <h1>Toodete ülevaade</h1>
+        </div>
+        <div class="topbar-actions">
+          <button class="ghost-button" id="seedDemoButton" type="button">Näidisandmed</button>
+          <button class="danger-button" id="clearButton" type="button">Tühjenda</button>
+        </div>
+      </header>
+
+      <section class="summary-grid" aria-label="Koondnäitajad">
+        <article class="metric">
+          <span>Tooteid kokku</span>
+          <strong id="productCount">0</strong>
+        </article>
+        <article class="metric">
+          <span>Ootavad müüki panemist</span>
+          <strong id="waitingCount">0</strong>
+        </article>
+        <article class="metric">
+          <span>Pildistamist ootab</span>
+          <strong id="photoBacklogCount">0</strong>
+        </article>
+        <article class="metric">
+          <span>Lao ostuväärtus</span>
+          <strong id="totalCost">0 €</strong>
+        </article>
+        <article class="metric">
+          <span>Võimalik müük</span>
+          <strong id="totalRevenue">0 €</strong>
+        </article>
+        <article class="metric">
+          <span>Müüdud</span>
+          <strong id="soldCount">0</strong>
+        </article>
+        <article class="metric">
+          <span>Müüdud summa</span>
+          <strong id="soldRevenue">0 €</strong>
+        </article>
+        <article class="metric">
+          <span>Enim müüdud</span>
+          <strong id="topCategory">-</strong>
+        </article>
+      </section>
+
+      <section class="workspace-grid">
+        <form class="panel entry-panel" id="productForm">
+          <div class="panel-heading">
+            <h2>Lisa või uuenda toode</h2>
+            <p>Sisesta toote andmed, lao asukoht ja müügikanal.</p>
+          </div>
+
+          <label>
+            Toote nimi
+            <input id="nameInput" name="name" required placeholder="Näiteks kleit, lamp või käekott" />
+          </label>
+
+          <label>
+            Toote asukoht laos
+            <input id="locationInput" name="location" required placeholder="Näiteks riiul A3 või kast 12" />
+          </label>
+
+          <div class="two-col">
+            <label>
+              Toote kategooria
+              <select id="productCategoryInput" name="productCategory">
+                <option value="Naiste riided/jalatsid">Naiste riided/jalatsid</option>
+                <option value="Meeste riided">Meeste riided</option>
+                <option value="Poiste riided/jalatsid">Poiste riided/jalatsid</option>
+                <option value="Tüdrukute riided/jalatsid">Tüdrukute riided/jalatsid</option>
+                <option value="Aksessuaarid">Aksessuaarid</option>
+                <option value="Muu">Muu</option>
+              </select>
+            </label>
+            <label>
+              Bränd
+              <input id="brandInput" name="brand" placeholder="Näiteks Zara, Nike või Lindex" />
+            </label>
+          </div>
+
+          <label>
+            Toote kirjeldus
+            <textarea id="descriptionInput" name="description" rows="3" placeholder="Näiteks seisukord, materjal, värv või eripära"></textarea>
+          </label>
+
+          <div class="two-col">
+            <label>
+              Toote suurus
+              <input id="sizeInput" name="size" placeholder="Näiteks S, 38, 120x60 cm" />
+            </label>
+            <label>
+              Toote staatus
+              <select id="statusInput" name="status">
+                <option value="Ootel">Ootel</option>
+                <option value="Pildistatud">Pildistatud</option>
+                <option value="Müügis">Müügis</option>
+                <option value="Müüdud">Müüdud</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="two-col">
+            <label>
+              Toote ostuhind (€)
+              <input id="purchasePriceInput" name="purchasePrice" min="0" step="0.01" type="number" required />
+            </label>
+            <label>
+              Toote müügihind (€)
+              <input id="salePriceInput" name="salePrice" min="0" step="0.01" type="number" required />
+            </label>
+          </div>
+
+          <div class="two-col">
+            <label>
+              Müüki panemise kuupäev
+              <input id="listedDateInput" name="listedDate" type="date" />
+            </label>
+            <label>
+              Müügi kuupäev
+              <input id="soldDateInput" name="soldDate" type="date" />
+            </label>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">Kus toode müügis on</span>
+            <div class="choice-grid" id="salesChannelInput">
+              <label><input type="checkbox" name="salesChannel" value="Ootel" checked /> Ootel</label>
+              <label><input type="checkbox" name="salesChannel" value="Yaga" /> Yaga</label>
+              <label><input type="checkbox" name="salesChannel" value="Vinted" /> Vinted</label>
+              <label><input type="checkbox" name="salesChannel" value="Bažaar" /> Bažaar</label>
+              <label><input type="checkbox" name="salesChannel" value="Muu" /> Muu</label>
+            </div>
+          </div>
+
+          <input id="editingId" type="hidden" />
+          <button class="primary-button" type="submit">Salvesta toode</button>
+        </form>
+
+        <section class="panel backlog-panel">
+          <div class="panel-heading">
+            <h2>Pildistamist ootavad esemed</h2>
+            <p>Lisa kogus kategooria kaupa ilma konkreetset toodet sisestamata.</p>
+          </div>
+
+          <form id="backlogForm">
+            <label>
+              Kategooria
+              <select id="backlogCategoryInput" name="backlogCategory">
+                <option value="Naiste riided/jalatsid">Naiste riided/jalatsid</option>
+                <option value="Meeste riided">Meeste riided</option>
+                <option value="Poiste riided/jalatsid">Poiste riided/jalatsid</option>
+                <option value="Tüdrukute riided/jalatsid">Tüdrukute riided/jalatsid</option>
+                <option value="Aksessuaarid">Aksessuaarid</option>
+                <option value="Muu">Muu</option>
+              </select>
+            </label>
+            <div class="two-col">
+              <label>
+                Kogus
+                <input id="backlogQuantityInput" min="1" step="1" type="number" value="1" />
+              </label>
+              <button class="primary-button inline-submit" type="submit">Lisa lattu</button>
+            </div>
+          </form>
+
+          <div class="backlog-list" id="backlogList"></div>
+        </section>
+
+        <section class="panel monitor-panel">
+          <div class="panel-heading row-heading">
+            <div>
+              <h2>Toodete nimekiri</h2>
+              <p>Jälgi, mis on ootel, pildistatud, müügis või müüdud.</p>
+            </div>
+            <label class="search-box">
+              Otsi
+              <input id="searchInput" placeholder="Nimi, bränd, kategooria, staatus või müügikoht" />
+            </label>
+          </div>
+
+          <div class="filter-bar" aria-label="Toodete filtrid">
+            <button class="filter-button active" data-filter="inStock" type="button">Laos</button>
+            <button class="filter-button" data-filter="onSale" type="button">Müügis</button>
+            <button class="filter-button" data-filter="photographed" type="button">Pildistatud</button>
+            <button class="filter-button" data-filter="sold" type="button">Müüdud</button>
+            <button class="filter-button" data-filter="all" type="button">Kõik</button>
+          </div>
+
+          <div class="chart-wrap">
+            <canvas id="salesChart" width="900" height="300" aria-label="Toodete graafik"></canvas>
+          </div>
+
+          <div class="leaderboard" id="categoryLeaderboard" aria-label="Enim müüdud kategooriad"></div>
+
+          <section class="inventory-focus" aria-label="Olulised laos olevad tooted">
+            <div class="inventory-focus-heading">
+              <div>
+                <h3>Laos ja jälgimist vajavad</h3>
+                <p>Müügis, pildistatud ja pildistamist ootavad esemed ühes kiirelt loetavas vaates.</p>
+              </div>
+              <strong id="activeInventoryCount">0</strong>
+            </div>
+            <div class="inventory-list" id="activeInventoryList"></div>
+          </section>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Toode</th>
+                  <th>Kategooria</th>
+                  <th>Bränd</th>
+                  <th>Asukoht laos</th>
+                  <th>Suurus</th>
+                  <th>Ostuhind</th>
+                  <th>Müügihind</th>
+                  <th>Kasum</th>
+                  <th>Staatus</th>
+                  <th>Müügis oldud aeg</th>
+                  <th>Müüdud summa</th>
+                  <th>Müüki pandud</th>
+                  <th>Müüdud</th>
+                  <th>Müügikoht</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="productTable"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <template id="emptyStateTemplate">
+      <tr>
+        <td colspan="15" class="empty-state">
+          Lisa esimene toode või kasuta näidisandmeid, et ülevaade tööle panna.
+        </td>
+      </tr>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
